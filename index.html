@@ -11,15 +11,11 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.45 Grandstander, system-ui, sans-serif; color: #222; background: #fff; }
-  #game { max-width: 900px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 8px 24px; }
-  #game > header, #game > footer { grid-column: 1 / -1; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  h2, b, summary { font-weight: 800; }
+  #game { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 8px 24px; }
+  #game > p, #game > footer { grid-column: 1 / -1; }
+  h2, b { font-weight: 800; }
   h2 { font-size: 16px; margin: 0 0 4px; }
   .paws { font-size: 14px; margin: 0 0 6px; }
-  #game > header { display: flex; align-items: center; gap: 12px; }
-  #logo .wolf { width: 84px; }
-  h1 svg { width: min(250px, 58vw); }
   p { margin: 6px 0; }
   svg { display: block; width: 100%; height: auto; }
   button, input, select { font: inherit; padding: 10px 12px 6px; border: 1px solid #555; border-radius: 6px; background: #fff; color: #222; }
@@ -36,10 +32,67 @@
   #mapNo { width: 80px; }
   #sheet { display: none; }
   @media (max-width: 700px) { #game { grid-template-columns: minmax(0, 1fr); } }
+  [hidden] { display: none !important; }
+  /* the page wears the clothes of the printed sheet: drawn frame, black bars, cream panels */
+  @media screen {
+    #app { position: relative; max-width: 1180px; min-height: 100vh; margin: 0 auto; padding: 26px 62px 120px; }
+    #app::after { content: ''; position: absolute; inset: 8px; border: 0 solid transparent; border-width: 76px 118px 115px 128px; border-image: var(--frame) 31.4% 36.4% 47.6% 39.7% stretch; pointer-events: none; }
+    .top { display: flex; align-items: center; gap: 14px; padding: 0 80px 0 74px; margin-bottom: 18px; }
+    .top .logo { display: flex; align-items: center; gap: 14px; }
+    .top [data-art=title] { width: 150px; }
+    .top [data-art=wolf] { width: 70px; }
+    nav { margin-left: auto; display: flex; gap: 8px; }
+    .btn, nav a { display: inline-block; font: inherit; font-weight: 800; line-height: 1.2; text-align: center; text-decoration: none; color: #222; background: #fff; border: 2px solid #222; border-radius: 6px; padding: 11px 18px 7px; cursor: pointer; }
+    nav a { padding: 10px 14px 6px; }
+    .btn:hover:enabled, a.btn:hover, nav a:hover { background: #ffdc64; }
+    .btn.main, nav a[aria-current] { background: #222; color: #fff; }
+    .btn.main:hover:enabled, a.btn.main:hover { background: #444; }
+    .btn.big { font-size: 21px; padding: 15px 34px 10px; }
+    .btn:disabled { opacity: .35; cursor: default; }
+    :focus-visible { outline: 3px solid #1d5fa8; outline-offset: 2px; }
+    .go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .panel { border: 2px solid #222; border-radius: 8px; background: #fbf6e6; padding: 0 14px 12px; }
+    .panel > h2 { margin: 0 -14px 12px; padding: 8px 14px 4px; background: #222; color: #fff; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; border-radius: 5px 5px 0 0; }
+    .hero { display: grid; grid-template-columns: 330px 1fr; align-items: center; gap: 48px; padding: 34px 60px 26px; }
+    .hero h1 { max-width: 430px; margin: 0; }
+    .hero p { max-width: 470px; margin: 16px 0 20px; font-size: 20px; line-height: 1.4; }
+    .story { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 26px; margin-top: 14px; }
+    .story h2 { font-size: 20px; line-height: 1.15; margin: 0 0 6px; }
+    .story section { margin-bottom: 18px; }
+    .story .panel h2 { margin: 0 -14px 12px; font-size: 18px; letter-spacing: .02em; text-transform: none; }
+    .story .way { display: flex; align-items: flex-end; justify-content: space-between; margin: 0 4px 10px; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin: 4px 0 8px; font-size: 15px; line-height: 1.35; }
+    .facts div { display: flex; align-items: center; gap: 12px; }
+    .facts svg { flex: none; }
+    .sources { margin: 0 0 18px; font-size: 13px; color: #555; }
+    .rules { display: grid; grid-template-columns: 1fr 400px; align-items: start; gap: 20px 34px; }
+    .rules ol { margin: 0; padding-left: 26px; }
+    .rules .go { grid-column: 1; }
+    .rules li { margin-bottom: 9px; }
+    .rules li::marker { font-weight: 800; }
+  }
+  @media screen and (max-width: 900px) {
+    #app { padding: 14px 14px 40px; }
+    #app::after { display: none; }
+    .top { flex-wrap: wrap; gap: 10px; padding: 0; margin-bottom: 12px; }
+    .top [data-art=title] { width: 112px; }
+    .top [data-art=wolf] { width: 52px; }
+    nav { width: 100%; margin: 0; }
+    nav a { flex: 1; padding: 11px 4px 7px; font-size: 15px; }
+    .hero { grid-template-columns: 1fr; justify-items: center; gap: 6px; padding: 8px 6px 16px; text-align: center; }
+    .hero > [data-art=wolf] { width: 215px; }
+    .hero h1 { width: 270px; margin: 0 auto; }
+    .hero p { margin: 12px auto 16px; font-size: 18px; }
+    .hero .go { justify-content: center; }
+    .hero .big { width: 100%; }
+    .story, .facts, .rules { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .story > :nth-child(2) { order: -1; } /* the poop comes first */
+    .story section { margin-bottom: 8px; }
+  }
   @page { size: A4 landscape; margin: 6mm; }
   @media print {
     body { background: #fff; }
-    #game { display: none; }
+    #app { display: none; }
     #sheet { display: block; font-size: 10pt; line-height: 1.3; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     #sheet p { margin: 0 0 1.5mm; }
     .page { position: relative; height: 197.5mm; padding: 5mm 6mm; break-after: page; overflow: hidden; }
@@ -98,14 +151,47 @@
 </style>
 </head>
 <body>
-<main id="game">
-  <header>
-    <div id="logo"></div>
-    <div>
-      <h1 id="title" aria-label="Semente de Lobo"></h1>
-      <p id="status"></p>
-    </div>
+<main id="app">
+  <header class="top" id="top">
+    <a class="logo" href="#historia" aria-label="Semente de Lobo"><span data-art="title"></span><span data-art="wolf"></span></a>
+    <nav>
+      <a href="#historia">A história</a>
+      <a href="#regras">Regras</a>
+      <a href="#jogar">Jogar</a>
+    </nav>
   </header>
+  <section data-view="historia" aria-label="A história">
+    <div class="hero">
+      <div data-art="wolf"></div>
+      <div>
+        <h1 data-art="title" aria-label="Semente de Lobo"></h1>
+        <p id="idea"></p>
+        <div class="go">
+          <a class="btn main big" href="#jogar">Jogar</a>
+          <a class="btn" href="#regras">Ver as regras</a>
+          <button class="btn" data-print>Imprimir a folha</button>
+        </div>
+      </div>
+    </div>
+    <div id="storyText"></div>
+    <div class="go">
+      <a class="btn main big" href="#regras">Ver as regras</a>
+      <a class="btn" href="#jogar">Jogar</a>
+    </div>
+  </section>
+  <section data-view="regras" aria-label="Regras">
+    <div class="rules">
+      <ol id="rulesText"></ol>
+      <div class="panel" id="exampleText"></div>
+      <div class="go">
+        <a class="btn main big" href="#jogar">Começar o jogo</a>
+        <button class="btn" data-print>Imprimir a folha</button>
+      </div>
+    </div>
+  </section>
+  <section data-view="jogar" aria-label="Jogar">
+  <div id="game">
+  <p id="status"></p>
   <section>
     <h2 id="whose"></h2>
     <p class="paws" id="paws"></p>
@@ -136,17 +222,11 @@
       <label>Mapa <input id="mapNo" type="number" min="1" max="9999" value="1"></label>
       <button id="again">Recomeçar</button>
       <button id="next">Outro mapa</button>
-      <button id="print">Imprimir a folha</button>
+      <button data-print>Imprimir a folha</button>
     </div>
-    <details>
-      <summary>Como joga</summary>
-      <div id="rulesText"></div>
-    </details>
-    <details>
-      <summary>A história</summary>
-      <div id="storyText"></div>
-    </details>
   </footer>
+  </div>
+  </section>
 </main>
 <section id="sheet"></section>
 
@@ -371,7 +451,7 @@ const spot = (name, x, y, w) => { // the empty middle of a piece, where its numb
   const { w: aw, h: ah, spot: [a, b] } = ART[name];
   return [x + (a - .5) * w, y + (b - .5) * w * ah / aw];
 };
-const wolfPicture = `<svg viewBox="0 0 ${ART.wolf.w} ${ART.wolf.h}" class="wolf" aria-hidden="true"><use href="#art-wolf"/></svg>`;
+const picture = name => `<svg viewBox="0 0 ${ART[name].w} ${ART[name].h}" aria-hidden="true"><use href="#art-${name}"/></svg>`;
 
 // One dirt road through all its hexagons. It leaves the board at the edge, and thins out into the grass inland
 function drawRoad(map) {
@@ -661,11 +741,30 @@ $('ok').onclick = confirmTurn;
 $('mode').onchange = $('again').onclick = () => start(g.map.number);
 $('next').onclick = () => start(1 + Math.floor(Math.random() * 9999));
 $('mapNo').onchange = e => start(Math.min(9999, Math.max(1, Math.floor(+e.target.value) || 1)));
-$('print').onclick = () => print();
-$('rulesText').innerHTML = `<p>${IDEA}</p><ol>${RULES.map(r => `<li>${r}</li>`).join('')}</ol>`;
-$('storyText').innerHTML = Object.values(STORY).map(([t, ps]) => `<h2>${t}</h2>${ps.map(p => `<p>${p}</p>`).join('')}`).join('') + FACTS.map(f => `<p>${f[1]}</p>`).join('');
-$('logo').innerHTML = wolfPicture;
-$('title').innerHTML = `<svg viewBox="0 0 ${ART.title.w} ${ART.title.h}" aria-hidden="true"><use href="#art-title"/></svg>`;
+document.querySelectorAll('[data-print]').forEach(b => b.onclick = () => print());
+document.querySelectorAll('[data-art]').forEach(e => e.innerHTML = picture(e.dataset.art));
+$('idea').textContent = IDEA;
+$('storyText').innerHTML = `<div class="story">
+  <div>${part('wolf')}${words('wolf')}${part('land')}${words('land')}</div>
+  <div>${part('poop', 'panel')}<div class="way">${[icon('fruit', 14), icon('wolf', 16), poop, icon('plant', 14)].join(arrow)}</div>${words('poop')}</div>
+  <div>${part('town')}${words('town')}${part('ball')}${words('ball')}</div>
+</div>
+<div class="facts">${FACTS.map(([a, text]) => `<div>${a === 'poop' ? poop : icon(a, 12)}<span>${text}</span></div>`).join('')}</div>
+<p class="sources">${SOURCES}</p>`;
+$('rulesText').innerHTML = RULES.map(r => `<li>${r}</li>`).join('');
+$('exampleText').innerHTML = `<h2>Exemplo</h2>${examplePicture}<p>${EXAMPLE}</p>`;
+
+// One screen at a time, named in the address, so the back button works and the match waits
+const VIEWS = [...document.querySelectorAll('[data-view]')];
+function view() {
+  const now = VIEWS.find(v => '#' + v.dataset.view === location.hash) || VIEWS[0];
+  VIEWS.forEach(v => v.hidden = v !== now);
+  $('top').hidden = now === VIEWS[0]; // the opening has its own big title
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + now.dataset.view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  scrollTo(0, 0);
+}
+onhashchange = view;
+view();
 start(1);
 </script>
 
