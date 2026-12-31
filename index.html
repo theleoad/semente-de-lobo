@@ -469,6 +469,16 @@ function drawMap(map, o = {}) {
   }
   return h + '</svg>';
 }
+
+// Shared by the page and the sheet
+const icon = (name, height, extra = '') => `<svg viewBox="0 0 ${ART[name].w} ${ART[name].h}" style="height:${height}mm;width:${(height * ART[name].w / ART[name].h).toFixed(1)}mm" ${extra}><use href="#art-${name}"/></svg>`;
+const poop = `<svg viewBox="0 0 60 56" style="height:12mm;width:12.9mm"><path d="M31 3c5 4 9 8 6 13c7 0 11 5 8 11c8 1 11 9 6 14c5 5 2 12-7 12H15C5 53 3 45 9 41c-5-6-1-13 6-14c-2-7 3-11 9-11c5-1 8-6 7-13z" fill="#a8672e" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M17 28c8 3 17 2 23-1M12 42c11 4 25 3 34-1M25 17c4 1 7 1 10-1" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round"/><path d="M22 35l.1.1M34 36l.1.1M43 33l.1.1M20 48l.1.1M31 47l.1.1M41 48l.1.1M29 23l.1.1" stroke="#fdf0b0" stroke-width="4" stroke-linecap="round"/></svg>`;
+const arrow = '<svg viewBox="0 0 20 10" style="width:6mm;height:3mm;margin-bottom:4mm"><path d="M1 5h16m-5-4l5 4-5 4" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const example = {
+  cols: 8, rows: 5, dens: [24], denNames: ['3'], fruit: new Set([1, 9, 23, 26, 29]),
+  burnt: new Set([13, 14, 5]), road: new Set([33, 34, 35, 36, 37, 38])
+};
+const examplePicture = drawMap(example, { trail: [24, 25, 26, 27], draft: [20, 12, 13], seeds: [{ eaten: 2, lands: 6 }], den: 24, hideWolf: true, fence: new Set([10, 11]) });
 </script>
 
 <script id="texts">
@@ -507,6 +517,12 @@ const FACTS = [
   ['poop', '<b>Cocô da sorte.</b> Já houve quem guardasse cocô seco de lobo para dar sorte. Melhor não.'],
   ['wolf', '<b>Difícil de ver.</b> Ele está na nota de 200 reais. No mato ou na carteira, é raro achar um.']
 ];
+const EXAMPLE = 'Saiu 3 e 4. O lobo saiu da toca 3, andou 3 casas (linha cheia) e comeu uma fruta. Na outra rodada (pontilhado), a semente caiu 4 casas depois da fruta. É casa queimada: 1 ponto da planta e mais 2. As casas com cerca são as que o vizinho riscou.';
+const SOURCES = 'Fontes: IBGE, Embrapa, BBC Wildlife, Portal Piri e Wikipédia.';
+
+// One part of the story, for the page and for the sheet
+const part = (key, box = '') => `<section class="${box}"><h2>${STORY[key][0]}</h2>`;
+const words = key => STORY[key][1].map(p => `<p>${p}</p>`).join('') + '</section>';
 </script>
 
 <script id="screen">
@@ -655,7 +671,6 @@ start(1);
 
 <script id="paper">
 // A4 on its side: one page of rules for the table, then one page per map, with everything a player writes around it.
-const icon = (name, height, extra = '') => `<svg viewBox="0 0 ${ART[name].w} ${ART[name].h}" style="height:${height}mm;width:${(height * ART[name].w / ART[name].h).toFixed(1)}mm" ${extra}><use href="#art-${name}"/></svg>`;
 const row = (name, title, note) => `<div class="icon">${icon(name, name === 'fence' ? 6 : 9)}</div><div><b>${title}</b>${note}</div><div class="box"></div>`;
 const roundsRow = Array.from({ length: ROUNDS }, (_, i) =>
   `<div class="one">${i + 1}<div class="box"></div><div class="box"></div></div>` + (FENCE_AFTER.includes(i + 1) ? `<div class="fence">${icon('fence', 6)}cerca</div>` : '')).join('');
@@ -686,10 +701,6 @@ const playPage = n => `<div class="page">
       <p style="margin:auto 1mm 0">Jogaria de novo? &nbsp; sim &nbsp;/&nbsp; não</p>
     </div>
   </div></div>`;
-const poop = `<svg viewBox="0 0 60 56" style="height:12mm;width:12.9mm"><path d="M31 3c5 4 9 8 6 13c7 0 11 5 8 11c8 1 11 9 6 14c5 5 2 12-7 12H15C5 53 3 45 9 41c-5-6-1-13 6-14c-2-7 3-11 9-11c5-1 8-6 7-13z" fill="#a8672e" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M17 28c8 3 17 2 23-1M12 42c11 4 25 3 34-1M25 17c4 1 7 1 10-1" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round"/><path d="M22 35l.1.1M34 36l.1.1M43 33l.1.1M20 48l.1.1M31 47l.1.1M41 48l.1.1M29 23l.1.1" stroke="#fdf0b0" stroke-width="4" stroke-linecap="round"/></svg>`;
-const part = (key, box = '') => `<section class="${box}"><h2>${STORY[key][0]}</h2>`;
-const words = key => STORY[key][1].map(p => `<p>${p}</p>`).join('') + '</section>';
-const arrow = '<svg viewBox="0 0 20 10" style="width:6mm;height:3mm;margin-bottom:4mm"><path d="M1 5h16m-5-4l5 4-5 4" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const storyPage = `<div class="page text">
   <div class="head">${icon('title', 20)}${icon('wolf', 18)}<b>A história</b></div>
   <div class="story">
@@ -698,20 +709,16 @@ const storyPage = `<div class="page text">
     <div>${part('town')}${words('town')}${part('ball')}${words('ball')}<div class="art"><svg viewBox="0 0 110 60" style="width:48mm;height:26mm"><path d="M8 50c6-22 14-22 20 0c5-15 11-15 16 0" fill="none" stroke="#222" stroke-width="1.8" stroke-dasharray="1 4.5" stroke-linecap="round"/><path d="M3 55.5h100" stroke="#222" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="22 3 40 4 12 5"/><g transform="rotate(24 66 32)">${piece('fruit', 66, 30, 36)}</g></svg></div></div>
   </div>
   <div class="facts">${FACTS.map(([a, t]) => `<div>${a === 'poop' ? poop : icon(a, 12)}<span>${t}</span></div>`).join('')}</div>
-  <div class="sources">Fontes: IBGE, Embrapa, BBC Wildlife, Portal Piri e Wikipédia.</div>
+  <div class="sources">${SOURCES}</div>
   </div>`;
-const example = {
-  cols: 8, rows: 5, dens: [24], denNames: ['3'], fruit: new Set([1, 9, 23, 26, 29]),
-  burnt: new Set([13, 14, 5]), road: new Set([33, 34, 35, 36, 37, 38])
-};
 document.documentElement.style.setProperty('--frame', `url(${ART.frame.src})`);
 $('sheet').innerHTML = storyPage + `<div class="page text">
   <div class="head">${icon('title', 20)}${icon('wolf', 18)}<b>Regras</b></div>
   <div class="rules">
     <div><p>${IDEA} Você precisa de dois dados para o grupo, uma caneta e uma folha de mapa por pessoa. Todos usam o mesmo mapa.</p>
       <ol>${RULES.map(r => `<li>${r}</li>`).join('')}</ol></div>
-    <div>${drawMap(example, { trail: [24, 25, 26, 27], draft: [20, 12, 13], seeds: [{ eaten: 2, lands: 6 }], den: 24, hideWolf: true, fence: new Set([10, 11]) })}
-      <p style="margin-top:2mm"><b>Exemplo.</b> Saiu 3 e 4. O lobo saiu da toca 3, andou 3 casas (linha cheia) e comeu uma fruta. Na outra rodada (pontilhado), a semente caiu 4 casas depois da fruta. É casa queimada: 1 ponto da planta e mais 2. As casas com cerca são as que o vizinho riscou.</p>
+    <div>${examplePicture}
+      <p style="margin-top:2mm"><b>Exemplo.</b> ${EXAMPLE}</p>
       <div class="panel" style="margin-top:4mm"><h2>Depois de jogar, anote</h2>
         ${['O que você não entendeu?', 'Seu caminho ficou parecido com o de alguém?', 'A cerca foi divertida ou irritante?', 'Em que hora ficou chato?'].map(q => `<p>${q}<i class="line full"></i></p>`).join('')}</div></div>
   </div></div>` + [1, 2, 3, 4, 5].map(playPage).join('');
