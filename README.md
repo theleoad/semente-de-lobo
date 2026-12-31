@@ -2,6 +2,9 @@
 
 # Semente de Lobo
 
+> [!WARNING]
+> Work in progress. Nobody has played the game on paper yet, so the rules may still change.
+
 A small print and play game about the maned wolf, the long legged animal of the Brazilian savanna, where I live. One sheet, one pen and two dice.
 
 You draw the path of a wolf at night. It eats a fruit, walks on, and a few steps later the seed comes out and a new plant grows there. Your job is to be in the right place when that happens.
