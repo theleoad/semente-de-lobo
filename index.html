@@ -11,27 +11,13 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.45 Grandstander, system-ui, sans-serif; color: #222; background: #fff; }
-  #game { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 8px 24px; }
-  #game > p, #game > footer { grid-column: 1 / -1; }
   h2, b { font-weight: 800; }
   h2 { font-size: 16px; margin: 0 0 4px; }
-  .paws { font-size: 14px; margin: 0 0 6px; }
   p { margin: 6px 0; }
   svg { display: block; width: 100%; height: auto; }
-  button, input, select { font: inherit; padding: 10px 12px 6px; border: 1px solid #555; border-radius: 6px; background: #fff; color: #222; }
-  button { cursor: pointer; }
-  button:disabled { opacity: .4; cursor: default; }
-  button.on { background: #222; color: #fff; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
-  #dice { align-items: stretch; }
-  .die { flex: 1; min-width: 130px; text-align: left; font-size: 15px; }
-  .die b { display: block; font-size: 26px; line-height: 1.1; }
-  #msg { min-height: 48px; }
+  button, input, select { font: inherit; }
   #board .can { cursor: pointer; }
-  #end { border: 2px solid #222; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
-  #mapNo { width: 80px; }
   #sheet { display: none; }
-  @media (max-width: 700px) { #game { grid-template-columns: minmax(0, 1fr); } }
   [hidden] { display: none !important; }
   /* the page wears the clothes of the printed sheet: drawn frame, black bars, cream panels */
   @media screen {
@@ -65,6 +51,40 @@
     .facts div { display: flex; align-items: center; gap: 12px; }
     .facts svg { flex: none; }
     .sources { margin: 0 0 18px; font-size: 13px; color: #555; }
+    .table { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: 26px; }
+    .table > div { display: grid; gap: 14px; }
+    .table h2 { font-size: 18px; }
+    .table .panel h2 { font-size: 15px; }
+    .rounds { display: flex; gap: 5px; font-size: 13px; font-weight: 800; }
+    .rounds .key { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+    .rounds .key span { display: flex; align-items: center; gap: 4px; height: 32px; }
+    .rounds .one { flex: 1; text-align: center; }
+    .rounds .one i { display: flex; align-items: center; justify-content: center; height: 32px; margin-top: 4px; padding-top: 3px; border: 2px solid #222; border-radius: 5px; background: #fff; font-style: normal; font-size: 16px; }
+    .rounds .now i { background: #ffdc64; }
+    .rounds .fence { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 38px; background: #e3c9a6; border-radius: 5px; font-size: 11px; }
+    #dice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .die { display: flex; align-items: center; gap: 12px; padding: 10px; border: 2px solid #222; border-radius: 8px; background: #fff; color: #222; font-weight: 800; font-size: 15px; line-height: 1.15; text-align: left; cursor: pointer; }
+    .die:hover { background: #ffdc64; }
+    .die svg { width: 54px; flex: none; }
+    #fruits { margin-top: 10px; gap: 6px; font-size: 15px; }
+    #fruits .btn { padding: 8px 10px 4px; }
+    #msg { min-height: 46px; margin: 10px 0 6px; }
+    #news { font-weight: 800; }
+    #news:empty { display: none; }
+    .score { display: grid; grid-template-columns: 34px 1fr 46px; align-items: center; gap: 7px 10px; line-height: 1.25; }
+    .score .icon { display: flex; justify-content: center; }
+    .score small { display: block; font-size: 13px; }
+    .score .box { display: flex; align-items: center; justify-content: center; height: 34px; padding-top: 4px; border: 2px solid #222; border-radius: 5px; background: #fff; font-weight: 800; }
+    .score .total { grid-column: 1 / 3; padding: 8px 12px 4px; background: #222; color: #fff; border-radius: 5px; font-weight: 800; letter-spacing: .06em; text-align: right; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .paws { display: flex; justify-content: center; gap: 6px; }
+    .paws svg { width: min(46px, 30%); height: auto; aspect-ratio: 1; border: 2px solid #222; border-radius: 50%; background: #fff; }
+    .pair p { font-size: 14px; line-height: 1.35; }
+    #otherPaws svg { width: 26px; border-width: 1.5px; }
+    #otherPaws { margin-top: 8px; }
+    .options { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 18px 70px 0; font-size: 15px; font-weight: 800; }
+    .options .btn { padding: 9px 12px 5px; }
+    #mapNo { width: 84px; cursor: text; }
     .rules { display: grid; grid-template-columns: 1fr 400px; align-items: start; gap: 20px 34px; }
     .rules ol { margin: 0; padding-left: 26px; }
     .rules .go { grid-column: 1; }
@@ -87,6 +107,15 @@
     .hero .big { width: 100%; }
     .story, .facts, .rules { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .story > :nth-child(2) { order: -1; } /* the poop comes first */
+    .table { display: flex; flex-direction: column; align-items: stretch; gap: 14px; max-width: 600px; margin: 0 auto; }
+    .table > div { display: contents; } /* the dice go right under the map */
+    .rounds { order: 1; }
+    .rounds ~ *, #scorePanel, .pair { order: 2; }
+    .rounds .key b { display: none; }
+    .rounds .fence { width: 32px; font-size: 10px; }
+    .die { gap: 9px; padding: 8px; font-size: 14px; }
+    .die svg { width: 44px; }
+    .options { margin: 16px 0 0; }
     .story section { margin-bottom: 8px; }
   }
   @page { size: A4 landscape; margin: 6mm; }
@@ -190,42 +219,42 @@
     </div>
   </section>
   <section data-view="jogar" aria-label="Jogar">
-  <div id="game">
-  <p id="status"></p>
-  <section>
-    <h2 id="whose"></h2>
-    <p class="paws" id="paws"></p>
-    <div id="board"></div>
-    <div id="play">
-      <div class="row" id="dice"></div>
-      <div class="row" id="fruits"></div>
-      <p id="msg" aria-live="polite"></p>
-      <div class="row">
-        <button id="undo">Voltar uma casa</button>
-        <button id="ok">Confirmar</button>
+    <div class="table">
+      <div>
+        <h2 id="whose"></h2>
+        <div id="board"></div>
+        <div class="rounds" id="rounds"></div>
+      </div>
+      <div>
+        <div class="panel" id="play">
+          <h2 id="turn"></h2>
+          <div id="dice"></div>
+          <div class="go" id="fruits"></div>
+          <p id="news"></p>
+          <p id="msg" aria-live="polite"></p>
+          <div class="go">
+            <button class="btn main" id="ok">Confirmar</button>
+            <button class="btn" id="undo">Voltar uma casa</button>
+          </div>
+        </div>
+        <div class="panel" id="end" hidden></div>
+        <div class="panel" id="scorePanel"><h2 id="scoreTitle"></h2><div class="score" id="score"></div></div>
+        <div class="pair">
+          <div class="panel"><h2>Fichas de pulo</h2><div class="paws" id="paws"></div><p>Sem saída, o lobo pula e gasta uma ficha.</p></div>
+          <div class="panel"><h2 id="otherName"></h2><div id="other"></div><div class="paws" id="otherPaws"></div></div>
+        </div>
       </div>
     </div>
-    <div id="end" hidden></div>
-  </section>
-  <aside>
-    <h2 id="otherName"></h2>
-    <p class="paws" id="otherPaws"></p>
-    <div id="other"></div>
-    <p id="news"></p>
-  </aside>
-  <footer>
-    <div class="row">
-      <select id="mode" aria-label="Quem joga">
+    <div class="options">
+      <select class="btn" id="mode" aria-label="Quem joga">
         <option value="bot">Contra o computador</option>
         <option value="two">2 pessoas neste aparelho</option>
       </select>
-      <label>Mapa <input id="mapNo" type="number" min="1" max="9999" value="1"></label>
-      <button id="again">Recomeçar</button>
-      <button id="next">Outro mapa</button>
-      <button data-print>Imprimir a folha</button>
+      <label>Mapa <input class="btn" id="mapNo" type="number" min="1" max="9999" value="1"></label>
+      <button class="btn" id="next">Outro mapa</button>
+      <button class="btn" id="again">Recomeçar</button>
+      <button class="btn" data-print>Imprimir a folha</button>
     </div>
-  </footer>
-  </div>
   </section>
 </main>
 <section id="sheet"></section>
@@ -435,10 +464,8 @@ const hexPath = (x, y, r = RAD) => 'M' + [0, 1, 2, 3, 4, 5].map(i => {
 }).join('L') + 'Z';
 
 // The jump tokens: little paws, struck out when used
-const paws = (used, size) => Array.from({ length: TOKENS }, (_, i) => {
-  const gone = i < used;
-  return `<svg viewBox="0 0 30 30" style="display:inline-block;vertical-align:middle;margin-left:4px;width:${size};height:${size}">${piece('paw', 15, 15, 24, `opacity="${gone ? .25 : 1}"`)}${gone ? '<path d="M3 27L27 3" stroke="#c22" stroke-width="3" stroke-linecap="round"/>' : ''}</svg>`;
-}).join('');
+const paws = used => Array.from({ length: TOKENS }, (_, i) =>
+  `<svg viewBox="0 0 30 30">${piece('paw', 15, 15, 20, `opacity="${i < used ? .25 : 1}"`)}${i < used ? '<path d="M5 25L25 5" stroke="#c22" stroke-width="3" stroke-linecap="round"/>' : ''}</svg>`).join('');
 
 // The art goes into the page once, and every map points to it
 document.body.insertAdjacentHTML('beforeend', `<svg style="position:absolute;width:0;height:0" aria-hidden="true">${Object.entries(ART).filter(([k]) => k !== 'frame').map(([k, a]) =>
@@ -613,7 +640,7 @@ function start(number) {
   $('mapNo').value = number;
   const map = makeMap(number), bot = $('mode').value === 'bot', a = Math.floor(Math.random() * 6), b = (a + 1 + Math.floor(Math.random() * 5)) % 6;
   g = { map, round: 0, phase: 'walk', turn: 0, news: '', draft: [], eat: 0 };
-  g.ps = [a, b].map((d, i) => ({ ...newPlayer(map.dens[d]), den: d + 1, fresh: 1, newFence: [], bot: bot && i === 1, name: bot ? ['Você', 'Computador'][i] : `Pessoa ${i + 1}` }));
+  g.ps = [a, b].map((d, i) => ({ ...newPlayer(map.dens[d]), den: d + 1, fresh: 1, newFence: [], log: [], bot: bot && i === 1, name: bot ? ['Você', 'Computador'][i] : `Pessoa ${i + 1}` }));
   nextRound();
 }
 function nextRound() {
@@ -625,7 +652,13 @@ function nextRound() {
 function nextWalk(i) {
   for (; i < g.ps.length; i++) {
     const p = g.ps[i];
-    if (p.bot) { p.fresh = p.trail.length; Object.assign(p, think(g.map, p, g.dice)); continue; }
+    if (p.bot) {
+      p.fresh = p.trail.length;
+      Object.assign(p, think(g.map, p, g.dice));
+      const walked = p.trail.length - p.fresh;
+      p.log.push([walked, g.dice[g.dice[0] === walked ? 1 : 0]]);
+      continue;
+    }
     Object.assign(g, { phase: 'walk', turn: i, walk: 0, draft: [], eat: 0 });
     return render();
   }
@@ -688,44 +721,61 @@ function confirmTurn() {
   p.seeds = seedsNow();
   p.fresh = p.trail.length;
   p.trail = [...p.trail, ...g.draft];
+  p.log.push([steps(), delay()]);
   g.draft = [];
   nextWalk(g.turn + 1);
 }
 
 const points = p => score(g.map, p.trail, p.seeds).total;
 const title = p => `${p.name}: toca ${p.den}, ${points(p)} ponto${points(p) === 1 ? '' : 's'}`;
-const pawLine = trail => {
-  const n = jumps(trail), extra = n - TOKENS;
-  return `Fichas de pulo: ${paws(n, '24px')}${extra > 0 ? ` <b>menos ${extra} ponto${extra > 1 ? 's' : ''}</b>` : ''}`;
+const WALK = '#d9641a', SEED = '#2f8f3a'; // the two dice, on the cards and in the rounds
+const PIPS = [[], [4], [2, 6], [2, 4, 6], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
+const face = (n, color) => `<svg viewBox="0 0 60 60" role="img" aria-label="${n}"><rect x="3" y="3" width="54" height="54" rx="11" fill="#fffdf0" stroke="${color}" stroke-width="5"/>${PIPS[n].map(p => `<circle cx="${16 + p % 3 * 14}" cy="${16 + Math.floor(p / 3) * 14}" r="5" fill="#222"/>`).join('')}</svg>`;
+const roundsTable = (log, now) => `<div class="key"><span>${icon('wolf', 5)}<b>andou</b></span><span>${icon('fruit', 5)}<b>semente</b></span></div>` + Array.from({ length: ROUNDS }, (_, i) => {
+  const [walk, seed] = log[i] || ['', ''];
+  return `<div class="one ${i === now ? 'now' : ''}">${i + 1}<i style="color:${WALK}">${walk}</i><i style="color:${SEED}">${seed}</i></div>` + (FENCE_AFTER.includes(i + 1) ? `<div class="fence">${icon('fence', 5)}cerca</div>` : '');
+}).join('');
+const scoreTable = p => {
+  const s = score(g.map, p.trail, p.seeds), line = (picture, name, note, n) => `<div class="icon">${picture}</div><div><b>${name}</b><small>${note}</small></div><div class="box">${n}</div>`;
+  return line(icon('plant', 7), 'Bosques', s.groves.length ? s.groves.map(n => `${n} (vale ${n * (n + 1) / 2})`).join(', ') : 'Plantas encostadas', s.groves.reduce((t, n) => t + n * (n + 1) / 2, 0))
+    + line(icon('burnt', 7), 'Queimada', '2 para cada planta no capim preto', s.burnt * 2)
+    + (s.tokens < 0 ? line('<b>-1</b>', 'Pulos sem patinha', 'tira 1 para cada um', s.tokens) : line(icon('paw', 7), 'Patinhas guardadas', '1 para cada patinha sem risco', s.tokens))
+    + `<div class="total">TOTAL</div><div class="box">${s.total}</div>`;
 };
 const board = (p, extra) => drawMap(g.map, { trail: p.trail, seeds: p.seeds, fence: p.fence, den: p.trail[0], ring: p.newFence, ...extra });
 function render() {
   const end = g.phase === 'end', fence = g.phase === 'fence', big = end ? g.ps[0] : shown(), small = g.ps.find(p => p !== big);
-  $('status').textContent = `Mapa ${g.map.number}. Rodada ${g.round} de ${ROUNDS}. Cerca depois das rodadas ${FENCE_AFTER.join(' e ')}.`;
   $('whose').textContent = fence ? `Ponha uma cerca no mapa de: ${big.name}` : title(big);
   $('board').innerHTML = board(big, fence ? { can: options(), ring: g.draft } : end ? {} : { draft: g.draft, seeds: seedsNow(), can: options() });
-  $('paws').innerHTML = pawLine(big === me() ? [...big.trail, ...(fence ? [] : g.draft)] : big.trail);
-  $('otherName').textContent = title(small);
-  $('otherPaws').innerHTML = pawLine(small.trail);
+  $('rounds').innerHTML = roundsTable(end || fence ? big.log : [...big.log, [steps(), delay()]], end || fence ? -1 : g.round - 1);
+  $('turn').textContent = `Rodada ${g.round} de ${ROUNDS}: ${fence ? 'cerca' : me().name === 'Você' ? 'sua vez' : me().name}`;
+  $('scoreTitle').textContent = big.name === 'Você' ? 'Seus pontos' : `Pontos: ${big.name}`;
+  $('score').innerHTML = scoreTable(big);
+  $('paws').innerHTML = paws(jumps(big === me() && !fence ? [...big.trail, ...g.draft] : big.trail));
+  $('otherName').textContent = `${small.name}: ${points(small)}`;
+  $('otherPaws').innerHTML = paws(jumps(small.trail));
   $('other').innerHTML = board(small, { fresh: small.fresh });
   $('news').textContent = g.news;
   $('play').hidden = end;
   $('end').hidden = !end;
   if (end) {
     const [a, b] = g.ps.map(points);
-    $('end').innerHTML = `<p><b>${a === b ? 'Empate' : (a > b ? g.ps[0] : g.ps[1]).name + (g.ps[a > b ? 0 : 1].name === 'Você' ? ' ganhou!' : ' ganhou.')}</b></p>` + g.ps.map(p => {
+    $('end').innerHTML = `<h2>Fim de jogo</h2><p><b>${a === b ? 'Empate' : (a > b ? g.ps[0] : g.ps[1]).name + (g.ps[a > b ? 0 : 1].name === 'Você' ? ' ganhou!' : ' ganhou.')}</b></p>` + g.ps.map(p => {
       const s = score(g.map, p.trail, p.seeds);
       return `<p><b>${p.name}: ${s.total}</b><br>Bosques: ${s.groves.length ? s.groves.map(n => `${n} (vale ${n * (n + 1) / 2})`).join(', ') : 'nenhum'}. Queimada: mais ${s.burnt * 2}. ${s.tokens < 0 ? `Pulos sem ficha: menos ${-s.tokens}` : `Fichas guardadas: mais ${s.tokens}`}. Sementes perdidas: ${s.lost + s.pending}.</p>`;
-    }).join('');
+    }).join('') + '<div class="go"><button class="btn main">Outro mapa</button></div>';
     return;
   }
-  $('dice').innerHTML = fence ? '' : g.dice.map((d, i) =>
-    `<button class="die ${i === g.walk ? 'on' : ''}" data-d="${i}" aria-pressed="${i === g.walk}"><b>${d}</b>${i === g.walk ? 'o lobo anda' : 'a semente demora'}</button>`).join('');
+  $('dice').hidden = fence;
+  $('dice').innerHTML = g.dice.map((d, i) => {
+    const walk = i === g.walk;
+    return `<button class="die" data-d="${i}" aria-pressed="${walk}">${face(d, walk ? WALK : SEED)}${walk ? 'o lobo anda' : 'a semente demora'}</button>`;
+  }).join('');
   const f = fence ? [] : fruitsOnDraft();
-  $('fruits').innerHTML = f.length > 1 ? 'Comer qual? ' + f.map((_, i) => `<button class="${i === g.eat ? 'on' : ''}" data-f="${i}">${i + 1}ª fruta</button>`).join('') : '';
+  $('fruits').innerHTML = f.length > 1 ? 'Comer qual? ' + f.map((_, i) => `<button class="btn ${i === g.eat ? 'main' : ''}" data-f="${i}">${i + 1}ª fruta</button>`).join('') : '';
   const left = need() - g.draft.length, jump = !fence && left && [...options()].every(c => DIST[here()][c] > 1);
   $('msg').textContent = !left ? 'Pronto. Confirme, ou volte e mude.'
-    : (fence ? `${me().name}: escolha ${left === 2 ? 'duas casas vizinhas' : 'a segunda casa'} para atrapalhar. ` : `${jump ? jumps([...me().trail, ...g.draft]) < TOKENS ? 'Sem saída: o lobo pula e gasta uma ficha! ' : 'Sem saída e sem ficha: o lobo pula e perde 1 ponto! ' : ''}Falta${left > 1 ? 'm' : ''} ${left} casa${left > 1 ? 's' : ''}. `) + 'Toque numa casa amarela.';
+    : (fence ? `${me().name}: escolha ${left === 2 ? 'duas casas vizinhas' : 'a segunda casa'} para atrapalhar. ` : `${jump ? jumps([...me().trail, ...g.draft]) < TOKENS ? 'Sem saída: o lobo pula e gasta uma ficha! ' : 'Sem saída e sem ficha: o lobo pula e perde 1 ponto! ' : ''}Falta${left > 1 ? 'm' : ''} ${left} casa${left > 1 ? 's' : ''}. `) + 'Toque numa casa amarela' + (fence || g.draft.length || g.dice[0] === g.dice[1] ? '.' : ', ou no outro dado para trocar.');
   $('ok').disabled = !!left;
   $('undo').disabled = !g.draft.length;
 }
@@ -736,6 +786,7 @@ $('dice').onclick = e => {
   if (b && +b.dataset.d !== g.walk) { Object.assign(g, { walk: +b.dataset.d, draft: [], eat: 0 }); render(); }
 };
 $('fruits').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { g.eat = +b.dataset.f; render(); } };
+$('end').onclick = e => { if (e.target.closest('button')) $('next').click(); };
 $('undo').onclick = undo;
 $('ok').onclick = confirmTurn;
 $('mode').onchange = $('again').onclick = () => start(g.map.number);
