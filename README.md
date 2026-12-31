@@ -8,6 +8,8 @@ You draw the path of a wolf at night. It eats a fruit, walks on, and a few steps
 
 **To play on the screen**, download this repository and open `index.html` in a browser. **To play on paper**, [print the sheet (PDF)](semente-de-lobo.pdf).
 
+**To see how it works**, [watch the video](semente-de-lobo.mp4), a minute and a half in Portuguese, with a synthetic voice.
+
 The game is in Portuguese for now.
 
 ## What you need
